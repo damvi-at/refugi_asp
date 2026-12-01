@@ -60,4 +60,9 @@ public class AnimalsController : ControllerBase {
     public async Task<IActionResult> DeleteAnimal(int id) {
         return await _animalService.DeleteAnimal(id);
     }
+
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> UpdateAnimal(int id, [FromQuery] string? name, [FromQuery] double? weight) {
+        return await _animalService.UpdateAnimal(id, name, weight);
+    }
 }

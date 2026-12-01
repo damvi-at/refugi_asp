@@ -266,4 +266,29 @@ public class AnimalService(ShelterContext context) {
 
         return new NoContentResult(); // 204
     }
+
+    internal async Task<IActionResult> UpdateAnimal(int id, string? name, double? weight) {
+        var animalToUodate = await context.Animals.FindAsync(id);
+        if (animalToUodate == null) {
+            return new NotFoundObjectResult($"No animal found with id {id}");
+        }
+
+        if (name == null && weight == null) {
+            return new BadRequestObjectResult($"At least one parameter (name or weight) must be provided for update");
+        }
+
+        if (name != null) {
+            animalToUodate.Nom = name;
+        }
+
+        if (weight != null) {
+            if (weight < 0.1 || weight > 100) {
+                return new BadRequestObjectResult($"Weight must be between 0.1 and 100");
+            }
+            animalToUodate.Pes = weight.Value;
+        }
+
+        await context.SaveChangesAsync();
+        return new OkObjectResult(animalToUodate);
+    }
 }
